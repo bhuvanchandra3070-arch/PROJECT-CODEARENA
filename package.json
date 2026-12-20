@@ -1,0 +1,44 @@
+{
+  "name": "codearena",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CodeArena — Futuristic competitive programming platform full-stack monorepo.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=@codearena/web",
+    "dev:web": "npm run dev --workspace=@codearena/web",
+    "dev:api": "npm run start:dev --workspace=@codearena/api",
+    "dev:worker": "npm run dev --workspace=@codearena/judge-worker",
+    "build": "npm run build --workspace=@codearena/shared && npm run build --workspace=@codearena/api && npm run build --workspace=@codearena/judge-worker && npm run build --workspace=@codearena/web",
+    "build:shared": "npm run build --workspace=@codearena/shared",
+    "build:web": "npm run build --workspace=@codearena/web",
+    "build:api": "npm run build --workspace=@codearena/api",
+    "build:worker": "npm run build --workspace=@codearena/judge-worker",
+    "start:web": "npm run start --workspace=@codearena/web",
+    "start:api": "npm run start:prod --workspace=@codearena/api",
+    "start:worker": "npm run start --workspace=@codearena/judge-worker",
+    "lint": "npm run lint --workspace=@codearena/web",
+    "typecheck": "npm run build --workspace=@codearena/shared && npm run typecheck --workspace=@codearena/api && npm run typecheck --workspace=@codearena/judge-worker && npm run typecheck --workspace=@codearena/web",
+    "test": "npm run test --workspace=@codearena/judge-worker && npm run test --workspace=@codearena/api",
+    "prisma:validate": "prisma validate --schema=prisma/schema.prisma",
+    "prisma:generate": "prisma generate --schema=prisma/schema.prisma",
+    "prisma:migrate": "prisma migrate dev --schema=prisma/schema.prisma",
+    "prisma:deploy": "prisma migrate deploy --schema=prisma/schema.prisma",
+    "prisma:seed": "tsx prisma/seed.ts",
+    "admin:rotate-password": "tsx prisma/rotate-admin-password.ts",
+    "clean": "npm run clean --workspace=@codearena/web"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "prisma": "^6.6.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}
